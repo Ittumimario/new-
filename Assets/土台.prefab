@@ -13,7 +13,6 @@ GameObject:
   - component: {fileID: 2845113464802529615}
   - component: {fileID: 5241478589154503214}
   - component: {fileID: 1654254296418632020}
-  - component: {fileID: 8793066593582835021}
   m_Layer: 0
   m_Name: "\u571F\u53F0"
   m_TagString: Untagged
@@ -30,8 +29,8 @@ Transform:
   m_GameObject: {fileID: 1417124422270572091}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -0.1713, y: 3.89, z: 0}
-  m_LocalScale: {x: 1.4005258, y: 1, z: 1}
+  m_LocalPosition: {x: -1.75, y: 3.79, z: 0}
+  m_LocalScale: {x: 1.8331684, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
@@ -219,7 +218,7 @@ Rigidbody2D:
   m_Interpolate: 0
   m_SleepingMode: 1
   m_CollisionDetection: 0
-  m_Constraints: 7
+  m_Constraints: 5
 --- !u!114 &1654254296418632020
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -232,16 +231,3 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 45635b7c2cbb4c045aaafe85d4d9b53f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::JadgeDroped
-  DropManeger: {fileID: 0}
---- !u!114 &8793066593582835021
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1417124422270572091}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: acd17c4d897022643913c0c90606141f, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::MoveBlock

@@ -23,19 +23,24 @@ public class DropManeger : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
+        
         if (cooldownTimer > 0)
         {
             cooldownTimer -= Time.deltaTime;
+            Debug.Log(cooldownTimer);
+        }else if (cooldownTimer <= 0)
+        {
+            Block_Seisei();
+            cooldownTimer = cooldown;
         }
-        Block_Seisei();
+
+        
     }
 
     private void Block_Seisei()
     {
-        if (cooldownTimer > 0)
-        {
-            return;
-        }
+        Debug.Log("Block_Seisei");
+       
 
         if (BlockDroped == true)
         {

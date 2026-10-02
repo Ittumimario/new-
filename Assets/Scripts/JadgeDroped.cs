@@ -1,9 +1,15 @@
+using System;
 using UnityEngine;
 
 public class JadgeDroped : MonoBehaviour
 {
     // Start is called once before the first execution of Update after the MonoBehaviour is created
-    [SerializeField] GameObject DropManeger;
+    GameObject DropManeger;
+
+    private void Start()
+    {
+        DropManeger = GameObject.Find("DropManeger");
+    }
     private void OnCollisionEnter2D(Collision2D other)
     {
         Debug.Log("地面についた");
@@ -16,6 +22,7 @@ public class JadgeDroped : MonoBehaviour
             }
         }
         DropManeger.GetComponent<DropManeger>().SetBlockDroped(true);
+        Debug.Log(DropManeger.GetComponent<DropManeger>().GetBlockDroped());
 
         
     }
