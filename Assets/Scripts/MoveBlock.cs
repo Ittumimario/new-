@@ -4,23 +4,29 @@ using UnityEngine.InputSystem;
 public class MoveBlock : MonoBehaviour
 {
     private float Speed = 2f;
+    
+   
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     private void Update()
     {
-        if (Input.GetKey(KeyCode.RightArrow))
+        if (this.gameObject.GetComponent<Block>().GetBlockDroped() == false)
         {
+            if (Input.GetKey(KeyCode.RightArrow))
+            {
 
-            this.transform.position += new Vector3(1, 0, 0) * Time.deltaTime * Speed;
-        }
+                this.transform.position += new Vector3(1, 0, 0) * Time.deltaTime * Speed;
+            }
 
-        if (Input.GetKey(KeyCode.LeftArrow))
-        {
-            this.transform.position += new Vector3(-1, 0, 0) * Time.deltaTime * Speed;
-        }
+            if (Input.GetKey(KeyCode.LeftArrow))
+            {
+                this.transform.position += new Vector3(-1, 0, 0) * Time.deltaTime * Speed;
+            }
 
-        if (Input.GetKey(KeyCode.DownArrow))
-        {
-            this.transform.position += new Vector3(0, -1, 0) * Time.deltaTime * Speed;
+            if (Input.GetKey(KeyCode.DownArrow))
+            {
+                this.transform.position += new Vector3(0, -1, 0) * Time.deltaTime * Speed;
+            }
         }
+        
     }
 }

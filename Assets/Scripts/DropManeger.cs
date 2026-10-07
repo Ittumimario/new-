@@ -1,15 +1,20 @@
 using System;
 using UnityEngine;
+using Random = System.Random;
 
 public class DropManeger : MonoBehaviour
 {
     [SerializeField]private GameObject dodai;
     [SerializeField]private GameObject Block_1;
+    [SerializeField]private GameObject Block_2;
+    [SerializeField]private GameObject Block_3;
     [SerializeField] private Transform DropPoint;
     [SerializeField]private float cooldown;
-    private bool BlockDroped = false;
     private float cooldownTimer = 3;
     private bool dodaiDroped = false;
+    private bool Blockinstantiated = false;
+
+    private GameObject[] blocks;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -18,6 +23,11 @@ public class DropManeger : MonoBehaviour
             Instantiate(dodai, DropPoint.position,Quaternion.identity);
             dodaiDroped = true;
         }
+        blocks = new GameObject[3];
+        blocks[0] = Block_1;
+        blocks[1] = Block_2;
+        blocks[2] = Block_3;
+        
     }
 
     // Update is called once per frame
@@ -42,12 +52,18 @@ public class DropManeger : MonoBehaviour
         Debug.Log("Block_Seisei");
        
 
-        if (BlockDroped == true)
+        if (dodaiDroped == true)
         {
-            Instantiate(Block_1, DropPoint.position,Quaternion.identity);
+            if (Blockinstantiated == false)
+            {
+                int i =   UnityEngine.Random.Range(0, blocks.Length);
+                GameObject Block = Instantiate(blocks[i], DropPoint.position,Quaternion.identity);
+                Block.GetComponent<Rigidbody2D>().bodyType = RigidbodyType2D.Kinematic;
+                Blockinstantiated = true;
+            }
             Debug.Log("壁生成");
             cooldownTimer = cooldown;
-            BlockDroped = false;
+           
         }
     }
     public bool GetBlockDroped()
@@ -60,5 +76,18 @@ public class DropManeger : MonoBehaviour
         this.dodaiDroped = value;
     }
 
+    public bool GetDodaiDroped()
+    {
+        return this.dodaiDroped;
+    }
+
+    public void SetDodaiDroped(bool value)
+    {
+        this.dodaiDroped = value;
+    }
     
+    public void SetBlockInstantiated(bool value)
+    {
+        this.Blockinstantiated = value;
+    }
 }

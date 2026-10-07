@@ -13,12 +13,25 @@ public class JadgeDroped : MonoBehaviour
     private void OnCollisionEnter2D(Collision2D other)
     {
         Debug.Log("地面についた");
-        if (other.gameObject.tag == "Grand")
+        if (other.gameObject.tag ==  "Grand")
         {
+            if (this.gameObject.tag == "Block")
+            {
+                this.GetComponent<Block>().SetBlockDroped(true);
+                DropManeger.GetComponent<DropManeger>().SetBlockInstantiated(false);
+                this.GetComponent<Rigidbody2D>().bodyType = RigidbodyType2D.Dynamic;
+            }
             
+            
+
             if (this.gameObject.tag != "Grand")
             {
                 this.gameObject.tag = "Grand";
+            }
+
+            if (this.gameObject.name == "土台")
+            {
+                DropManeger.GetComponent<DropManeger>().SetDodaiDroped(true);
             }
         }
         DropManeger.GetComponent<DropManeger>().SetBlockDroped(true);
