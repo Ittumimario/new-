@@ -8,6 +8,7 @@ public class DropManeger : MonoBehaviour
     [SerializeField]private GameObject Block_1;
     [SerializeField]private GameObject Block_2;
     [SerializeField]private GameObject Block_3;
+    [SerializeField]private GameObject Block_4;
     [SerializeField] private Transform DropPoint;
     [SerializeField]private float cooldown;
     private float cooldownTimer = 3;
@@ -23,10 +24,12 @@ public class DropManeger : MonoBehaviour
             Instantiate(dodai, DropPoint.position,Quaternion.identity);
             dodaiDroped = true;
         }
-        blocks = new GameObject[3];
+        blocks = new GameObject[4];
         blocks[0] = Block_1;
         blocks[1] = Block_2;
         blocks[2] = Block_3;
+        blocks[3] = Block_4;
+        
         
     }
 
