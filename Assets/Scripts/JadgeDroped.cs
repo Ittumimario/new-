@@ -18,7 +18,12 @@ public class JadgeDroped : MonoBehaviour
             if (this.gameObject.tag == "Block")
             {
                 this.GetComponent<Block>().SetBlockDroped(true);
-                DropManeger.GetComponent<DropManeger>().SetBlockInstantiated(false);
+                if (GameObject.Find("DropManeger") != null)
+                {
+                    DropManeger.GetComponent<DropManeger>().SetBlockInstantiated(false);
+                }
+
+               
                 this.GetComponent<Rigidbody2D>().bodyType = RigidbodyType2D.Dynamic;
             }
             
@@ -34,8 +39,15 @@ public class JadgeDroped : MonoBehaviour
                 DropManeger.GetComponent<DropManeger>().SetDodaiDroped(true);
             }
         }
-        DropManeger.GetComponent<DropManeger>().SetBlockDroped(true);
-        Debug.Log(DropManeger.GetComponent<DropManeger>().GetBlockDroped());
+
+        if (GameObject.Find("DropManeger") != null)
+        {
+            DropManeger.GetComponent<DropManeger>().SetBlockDroped(true);
+            Debug.Log(DropManeger.GetComponent<DropManeger>().GetBlockDroped());
+        }
+
+        
+       
 
         
     }

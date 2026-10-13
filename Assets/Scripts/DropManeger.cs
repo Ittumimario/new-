@@ -40,7 +40,7 @@ public class DropManeger : MonoBehaviour
         if (cooldownTimer > 0)
         {
             cooldownTimer -= Time.deltaTime;
-            Debug.Log(cooldownTimer);
+            //Debug.Log(cooldownTimer);
         }else if (cooldownTimer <= 0)
         {
             Block_Seisei();

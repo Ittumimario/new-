@@ -1,3 +1,5 @@
+using System.Linq;
+using Unity.VisualScripting;
 using UnityEngine;
 
 public class HeightCheck : MonoBehaviour
@@ -7,7 +9,9 @@ public class HeightCheck : MonoBehaviour
     public float Angle;
     public int Raidir;
     private float this_Gameobject_x;
-    private float speed = 100f;
+    private float speed = 10f;
+    [SerializeField] GameObject DropManeger;
+    private GameObject[] Blocks;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -18,18 +22,39 @@ public class HeightCheck : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-
-        this_Gameobject_x = 6.04f*Mathf.Sin(Time.deltaTime) * speed;
+    /*
+        this_Gameobject_x = 6.04f*Mathf.Sin(Time.time*speed);
         
         this.transform.position = new Vector3(this_Gameobject_x, this.transform.position.y, this.transform.position.z);
-        RaycastHit2D hit = Physics2D.Raycast(gameObject.transform.position, new Vector2(0,-1),100f);
+        RaycastHit2D[] hit = Physics2D.RaycastAll(gameObject.transform.position, new Vector2(0,-1),100f);
         Debug.DrawRay(gameObject.transform.position, new Vector2(0,-1)*100f ,Color.red);
-        if (hit.collider != null)
+        float[] Block_Y = new float[hit.Length];
+        for (int i = 0; i < hit.Length; i++)
         {
-                
-            Debug.Log(hit.collider.name);   
+            Block_Y[i] = hit[i].transform.position.y;
+        }
+        Debug.Log(Block_Y.Max());
+        */
+        bool Block_Droped = DropManeger.GetComponent<DropManeger>().GetBlockDroped();
+        if (Block_Droped == true)
+        {
+            Blocks  = GameObject.FindGameObjectsWithTag("Grand");
+            Debug.Log(GetMaxObject().name);
+
+        }
+        
+    }
+    private GameObject GetMaxObject()
+    {
+        GameObject MaxHeightObject = Blocks[0];
+        for (int i = 1; i < Blocks.Length; i++)
+        {
+            if (Blocks[i].transform.position.y > MaxHeightObject.transform.position.y)
+            {
+                MaxHeightObject = Blocks[i];
+            }
         }
 
-
+        return MaxHeightObject;
     }
 }

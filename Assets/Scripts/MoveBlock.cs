@@ -4,6 +4,7 @@ using UnityEngine.InputSystem;
 public class MoveBlock : MonoBehaviour
 {
     private float Speed = 2f;
+    private float DownSpeed = 5f;
     
    
     // Start is called once before the first execution of Update after the MonoBehaviour is created
@@ -24,7 +25,7 @@ public class MoveBlock : MonoBehaviour
 
             if (Input.GetKey(KeyCode.DownArrow))
             {
-                this.transform.position += new Vector3(0, -1, 0) * Time.deltaTime * Speed;
+                this.transform.position += new Vector3(0, -1, 0) * Time.deltaTime * DownSpeed;
             }
         }
         
