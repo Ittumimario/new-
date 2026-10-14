@@ -637,9 +637,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::DropManeger
   dodai: {fileID: 1417124422270572091, guid: 8475e9248aa1a7c4fa09916b7bf34e39, type: 3}
   Block_1: {fileID: 4444059051221580136, guid: 80477c578c6ee1845bc951c5414a2a41, type: 3}
-  Block_2: {fileID: 5313686043370631318, guid: cbd8b892757f8874ca8b468cf5e38f46, type: 3}
+  Block_2: {fileID: 260871237017761470, guid: 1bde9dab92b04e041841b9c0863e20de, type: 3}
   Block_3: {fileID: 5422667851060095176, guid: 4089d2cc8ec4fef45811b181fa10085f, type: 3}
-  Block_4: {fileID: 1484288800358631482, guid: 8f99b38bfcf830840bd6c90dbf2fd60f, type: 3}
+  Block_4: {fileID: 6279859183630043602, guid: 9ed7a1a13ff38b04e92a304af08489dc, type: 3}
+  Block_5: {fileID: 1665605908659885503, guid: e7570a56d42eaac4a96c602fa62487a8, type: 3}
   DropPoint: {fileID: 151671698}
   cooldown: 3
 --- !u!4 &1045825140
