@@ -11,6 +11,7 @@ public class DropManeger : MonoBehaviour
     [SerializeField]private GameObject Block_4;
     [SerializeField] private GameObject Block_5;
     [SerializeField] private Transform DropPoint;
+    [SerializeField] private BlockType blockType;
     [SerializeField]private float cooldown;
     private float cooldownTimer = 3;
     private bool dodaiDroped = false;
@@ -31,7 +32,10 @@ public class DropManeger : MonoBehaviour
         blocks[2] = Block_3;
         blocks[3] = Block_4;
         blocks[4] = Block_5;
-        
+        for (int i = 0; i <  blockType.blockShapes[0].Cells.GetLength(1); i++)
+        {
+            Debug.Log(" ブロックの形" + blockType.blockShapes[0].Cells[0,i]);
+        } 
         
     }
 
@@ -54,9 +58,8 @@ public class DropManeger : MonoBehaviour
 
     private void Block_Seisei()
     {
-        Debug.Log("Block_Seisei");
-       
-
+        
+        
         if (dodaiDroped == true)
         {
             if (Blockinstantiated == false)
