@@ -39,12 +39,11 @@ public class HeightCheck : MonoBehaviour
         if (Block_Droped == true)
         {
             Blocks  = GameObject.FindGameObjectsWithTag("Grand");
-            Debug.Log(GetMaxObject().name);
+            //Debug.Log(GetMaxObject().name);
 
         }
-        
     }
-    private GameObject GetMaxObject()
+    public GameObject GetMaxObject()
     {
         GameObject MaxHeightObject = Blocks[0];
         for (int i = 1; i < Blocks.Length; i++)
