@@ -8,6 +8,9 @@ TagManager:
   - dodai
   - Block
   - BlockTeppen
+  - takasahantei
+  - DropManeger
+  - DropPoint
   layers:
   - Default
   - TransparentFX
@@ -19,7 +22,7 @@ TagManager:
   - Block
   - Wall
   - CheckPoint
-  - 
+  - takasahantei
   - 
   - 
   - 

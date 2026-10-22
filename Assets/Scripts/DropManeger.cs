@@ -14,18 +14,20 @@ public class DropManeger : MonoBehaviour
     [SerializeField] private BlockType blockType;
     [SerializeField]private float cooldown;
     private float cooldownTimer = 3;
-    private bool dodaiDroped = false;
+    private bool dodaiDroped = true;
     private bool Blockinstantiated = false;
 
     private GameObject[] blocks;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
+        /*
         if (dodaiDroped == false)
         {
             Instantiate(dodai, DropPoint.position,Quaternion.identity);
             dodaiDroped = true;
         }
+        */
         blocks = new GameObject[5];
         blocks[0] = Block_1;
         blocks[1] = Block_2;
@@ -60,8 +62,6 @@ public class DropManeger : MonoBehaviour
 
     private void Block_Seisei()
     {
-        
-        
         if (dodaiDroped == true)
         {
             if (Blockinstantiated == false)

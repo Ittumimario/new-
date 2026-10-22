@@ -5,7 +5,7 @@ public class JadgeDroped : MonoBehaviour
 {
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     GameObject DropManeger;
-
+    private Collider2D boxCollider2D;
     private void Start()
     {
         DropManeger = GameObject.Find("DropManeger");
@@ -18,6 +18,8 @@ public class JadgeDroped : MonoBehaviour
             if (this.gameObject.tag == "Block")
             {
                 this.GetComponent<Block>().SetBlockDroped(true);
+                boxCollider2D = this.gameObject.GetComponentInChildren<BoxCollider2D>();
+                boxCollider2D.enabled = true;
                 if (GameObject.Find("DropManeger") != null)
                 {
                     DropManeger.GetComponent<DropManeger>().SetBlockInstantiated(false);
