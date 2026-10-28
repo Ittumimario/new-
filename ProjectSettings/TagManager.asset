@@ -11,6 +11,10 @@ TagManager:
   - takasahantei
   - DropManeger
   - DropPoint
+  - NowJadge
+  - KyoukaBlock
+  - MikyoukaBlock
+  - MikyoukaBrock
   layers:
   - Default
   - TransparentFX

@@ -6,9 +6,11 @@ public class JadgeDroped : MonoBehaviour
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     GameObject DropManeger;
     private Collider2D boxCollider2D;
+    private Avirity avirity; 
     private void Start()
     {
         DropManeger = GameObject.Find("DropManeger");
+        avirity = new Avirity();
     }
     private void OnCollisionEnter2D(Collision2D other)
     {
@@ -24,9 +26,18 @@ public class JadgeDroped : MonoBehaviour
                 {
                     DropManeger.GetComponent<DropManeger>().SetBlockInstantiated(false);
                 }
-
-               
                 this.GetComponent<Rigidbody2D>().bodyType = RigidbodyType2D.Dynamic;
+                Transform transfomChild = this.gameObject.transform.GetComponentInChildren<Transform>();
+                foreach (Transform item in transfomChild)
+                {
+                    if (item.tag == "KyoukaBlock")
+                    {
+                        
+                        avirity.Kyouka((other.gameObject.transform.GetComponentInChildren<Transform>()));
+                        Debug.Log("強化ブロックの下のブロック"　+ other.gameObject.name);
+                        
+                    }
+                }
             }
             
             
@@ -47,10 +58,5 @@ public class JadgeDroped : MonoBehaviour
             DropManeger.GetComponent<DropManeger>().SetBlockDroped(true);
             Debug.Log(DropManeger.GetComponent<DropManeger>().GetBlockDroped());
         }
-
-        
-       
-
-        
     }
 }

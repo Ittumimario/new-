@@ -4,7 +4,7 @@ using UnityEngine.InputSystem;
 public class MoveBlock : MonoBehaviour
 {
     private float Speed = 2f;
-    private float DownSpeed = 5f;
+    private float DownSpeed = 10f;
     
    
     // Start is called once before the first execution of Update after the MonoBehaviour is created

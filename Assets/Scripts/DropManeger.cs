@@ -16,6 +16,8 @@ public class DropManeger : MonoBehaviour
     private float cooldownTimer = 3;
     private bool dodaiDroped = true;
     private bool Blockinstantiated = false;
+    public GameObject NowBlock;
+    
 
     private GameObject[] blocks;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
@@ -54,6 +56,7 @@ public class DropManeger : MonoBehaviour
         }else if (cooldownTimer <= 0)
         {
             Block_Seisei();
+           
             cooldownTimer = cooldown;
         }
 
@@ -69,6 +72,7 @@ public class DropManeger : MonoBehaviour
                 int i =   UnityEngine.Random.Range(0, blocks.Length);
                 GameObject Block = Instantiate(blocks[i], DropPoint.position,Quaternion.identity);
                 Block.GetComponent<Rigidbody2D>().bodyType = RigidbodyType2D.Kinematic;
+                NowBlock = Block;
                 Blockinstantiated = true;
             }
             Debug.Log("壁生成");

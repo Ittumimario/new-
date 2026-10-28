@@ -29,8 +29,8 @@ public class CheckPoint : MonoBehaviour
             HeightCheckPos.y += 10 ;
             this.transform.position =HeightCheckPos;
             Blocc_Enter_CheckPoint = false;
-            MainCameraPos.y += 5 ;
-            DropPointPos.y += 5;
+            MainCameraPos.y += 10 ;
+            DropPointPos.y += 10;
             MainCamera.transform.position = MainCameraPos ;
             DropPoint.transform.position = DropPointPos;
         }else if (Blocc_Enter_CheckPoint == false)
