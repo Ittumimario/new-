@@ -1,23 +1,36 @@
 using UnityEngine;
+using System.Collections;
+using System.Collections.Generic;
 
-public struct BlockShapeDate
+public class BlockTypes:MonoBehaviour
 {
-    public int[,] Cells;
-    
+    public BlockShape[] array;
 }
-public class BlockType : MonoBehaviour
+/*
+public struct ShapeStatus
+{
+    public int ShapeID;
+    public int[,] blockShapes;
+    public ShapeStatus(int shapeID, int[,] blockShapes)
+    {
+        this.ShapeID = shapeID;
+        this.blockShapes = blockShapes;
+    }
+}
+public class BlockType : ScriptableObject
 {
     // Start is called once before the first execution of Update after the MonoBehaviour is created
-    
-    public BlockShapeDate[] blockShapes = new BlockShapeDate[5];
-    void Start()
+    private ShapeStatus shapeStatus = new ShapeStatus(0, new int[,]
     {
-        blockShapes[0].Cells = new int[3, 3]
-        {
-            { 0, 0, 0 },
-            { 0, 1, 1 },
-            { 1, 1, 0 }
-        };
+        { 0, 0, 0 },
+        { 0, 1, 1 },
+        { 1, 1, 0 }}
+    );
+    
+    
+    
+      
+/*
         blockShapes[1].Cells = new int[3, 3]
         {
             { 0,0,0 },
@@ -43,7 +56,9 @@ public class BlockType : MonoBehaviour
             { 0,1,0 },
             { 0,1,0 }
         };
-    }
-
-    
 }
+    */
+
+
+
+

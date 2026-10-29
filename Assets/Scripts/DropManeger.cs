@@ -37,10 +37,7 @@ public class DropManeger : MonoBehaviour
         blocks[3] = Block_4;
         blocks[4] = Block_5;
         
-        for (int i = 0; i <  blockType.blockShapes[0].Cells.GetLength(1); i++)
-        {
-            Debug.Log(" ブロックの形" + blockType.blockShapes[0].Cells[0,i]);
-        } 
+        
         
         
     }
