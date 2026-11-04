@@ -2,10 +2,36 @@ using UnityEngine;
 using System.Collections;
 using System.Collections.Generic;
 
-public class BlockTypes:MonoBehaviour
+public class BlockType
 {
-    public BlockShape[] array;
+    public int[,,] BlockTypes =
+    {
+        {
+            { 0,0,0,0 },
+            { 0,0,1,1 },
+            { 0,1,1,0 },
+        },
+        {
+            {0,0,0,0},
+            {0,1,1,0},
+            {0,1,1,0}
+        },
+        {
+            {0,1,0,0},
+            {1,1,1,0},
+            {0,1,0,0}
+        },
+        {
+            {0,1,0,0},
+            {1,1,0,0},
+            {0,1,0,0}
+        },
+    };
+
 }
+
+
+
 /*
 public struct ShapeStatus
 {

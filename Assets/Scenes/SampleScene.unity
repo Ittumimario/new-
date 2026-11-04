@@ -868,7 +868,7 @@ MonoBehaviour:
   Block_4: {fileID: 6279859183630043602, guid: 9ed7a1a13ff38b04e92a304af08489dc, type: 3}
   Block_5: {fileID: 1665605908659885503, guid: e7570a56d42eaac4a96c602fa62487a8, type: 3}
   DropPoint: {fileID: 151671698}
-  blockType: {fileID: 1385147500}
+  blockType: {fileID: 0}
   cooldown: 3
   NowBlock: {fileID: 0}
 --- !u!4 &1045825140
@@ -881,6 +881,51 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 1.30659, y: 0.37951, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &1151387292
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1151387294}
+  - component: {fileID: 1151387293}
+  m_Layer: 0
+  m_Name: GameObject
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &1151387293
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1151387292}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bb8cd4a70c1d2ff408c5f25991e9875b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::BlockType
+  tate: 000000000000000000000000
+--- !u!4 &1151387294
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1151387292}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 1.72505, y: -4.7755, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -1006,6 +1051,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bb8cd4a70c1d2ff408c5f25991e9875b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BlockType
+  tate: 000000000000000000000000
 --- !u!4 &1385147501
 Transform:
   m_ObjectHideFlags: 0
@@ -1353,3 +1399,4 @@ SceneRoots:
   - {fileID: 340431015}
   - {fileID: 1333361491461131883}
   - {fileID: 1702403806}
+  - {fileID: 1151387294}

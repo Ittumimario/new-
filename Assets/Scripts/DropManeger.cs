@@ -18,7 +18,7 @@ public class DropManeger : MonoBehaviour
     private bool Blockinstantiated = false;
     public GameObject NowBlock;
     
-
+    private BlockGenerator generator;
     private GameObject[] blocks;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -36,10 +36,11 @@ public class DropManeger : MonoBehaviour
         blocks[2] = Block_3;
         blocks[3] = Block_4;
         blocks[4] = Block_5;
-        
-        
-        
-        
+        generator = new BlockGenerator();
+
+
+
+
     }
 
     // Update is called once per frame
@@ -52,8 +53,8 @@ public class DropManeger : MonoBehaviour
             //Debug.Log(cooldownTimer);
         }else if (cooldownTimer <= 0)
         {
-            Block_Seisei();
-           
+            //Block_Seisei();
+            generator.BlockGen(1);
             cooldownTimer = cooldown;
         }
 
@@ -72,7 +73,7 @@ public class DropManeger : MonoBehaviour
                 NowBlock = Block;
                 Blockinstantiated = true;
             }
-            Debug.Log("壁生成");
+            //Debug.Log("壁生成");
             cooldownTimer = cooldown;
            
         }
