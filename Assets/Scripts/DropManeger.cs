@@ -5,6 +5,7 @@ using Random = System.Random;
 public class DropManeger : MonoBehaviour
 {
     [SerializeField]private GameObject dodai;
+    [SerializeField] private GameObject Block;
     [SerializeField]private GameObject Block_1;
     [SerializeField]private GameObject Block_2;
     [SerializeField]private GameObject Block_3;
@@ -54,7 +55,7 @@ public class DropManeger : MonoBehaviour
         }else if (cooldownTimer <= 0)
         {
             //Block_Seisei();
-            generator.BlockGen(1);
+            generator.BlockGen(1,DropPoint);
             cooldownTimer = cooldown;
         }
 

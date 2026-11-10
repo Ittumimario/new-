@@ -2,32 +2,63 @@ using UnityEngine;
 using System.Collections;
 using System.Collections.Generic;
 
-public class BlockType
-{
-    public int[,,] BlockTypes =
+public class BlockType:MonoBehaviour
+{   private int[,] block00 = new int[4, 4]
     {
-        {
-            { 0,0,0,0 },
-            { 0,0,1,1 },
-            { 0,1,1,0 },
-        },
-        {
-            {0,0,0,0},
-            {0,1,1,0},
-            {0,1,1,0}
-        },
-        {
-            {0,1,0,0},
-            {1,1,1,0},
-            {0,1,0,0}
-        },
-        {
-            {0,1,0,0},
-            {1,1,0,0},
-            {0,1,0,0}
-        },
+        { 0, 0, 0, 0 },
+        { 0, 0, 0, 0 },
+        { 0, 0, 0, 0 },
+        { 0, 0, 0, 0 }
+    };
+    
+    private int[,] block01 = new int[4, 4]
+    {
+        { 0, 0, 0, 0 },
+        { 0, 0, 0, 0 },
+        { 0, 0, 1, 1 },
+        { 0, 1, 1, 0 }
     };
 
+    private int[,] block02 = new int[4, 4]
+    {
+        {0,0,0,0},
+        {0,0,0,0},
+        {0,1,1,0},
+        {0,1,1,0}
+    };
+    private int[,] block03 = new int[4, 4]
+    {
+        {1,0,0,0},
+        {1,0,0,0},
+        {1,0,0,0},
+        {1,0,0,0}
+    };
+    private int[,] block04= new int[4, 4]
+    {
+        {0,0,0,0},
+        {0,0,0,0},
+        {0,1,1,0},
+        {0,0,1,0}
+    };
+
+    public int[,] GetBlockShape(int num)
+    {
+        if (num == 1)
+        {
+            return this.block01;
+        }else if (num == 2)
+        {
+            return this.block02;
+        }else if (num == 3)
+        {
+            return this.block03;
+        }else if (num == 4)
+        {
+            return this.block04;
+        }
+
+        return this.block00;
+    }
 }
 
 

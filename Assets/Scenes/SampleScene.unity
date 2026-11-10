@@ -556,6 +556,50 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &695853363
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 695853365}
+  - component: {fileID: 695853364}
+  m_Layer: 0
+  m_Name: BlockType (1)
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &695853364
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 695853363}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bb8cd4a70c1d2ff408c5f25991e9875b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::BlockType
+--- !u!4 &695853365
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 695853363}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -0.50258, y: -5.11459, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &927085218
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -842,6 +886,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1045825140}
   - component: {fileID: 1045825139}
+  - component: {fileID: 1045825141}
   m_Layer: 0
   m_Name: DropManeger
   m_TagString: Untagged
@@ -862,6 +907,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DropManeger
   dodai: {fileID: 1417124422270572091, guid: 8475e9248aa1a7c4fa09916b7bf34e39, type: 3}
+  Block: {fileID: 5964193304682954798, guid: d3ed9663cf2e03f44b66153a54d50a9e, type: 3}
   Block_1: {fileID: 4444059051221580136, guid: 80477c578c6ee1845bc951c5414a2a41, type: 3}
   Block_2: {fileID: 260871237017761470, guid: 1bde9dab92b04e041841b9c0863e20de, type: 3}
   Block_3: {fileID: 5422667851060095176, guid: 4089d2cc8ec4fef45811b181fa10085f, type: 3}
@@ -886,6 +932,20 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1045825141
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1045825138}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 89537f86bda36404f8cc75c2a745ce36, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::BlockGenerator
+  blockPrefab: {fileID: 5964193304682954798, guid: d3ed9663cf2e03f44b66153a54d50a9e, type: 3}
+  blockType: {fileID: 695853364}
 --- !u!1 &1151387292
 GameObject:
   m_ObjectHideFlags: 0
@@ -915,7 +975,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bb8cd4a70c1d2ff408c5f25991e9875b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BlockType
-  tate: 000000000000000000000000
 --- !u!4 &1151387294
 Transform:
   m_ObjectHideFlags: 0
@@ -1051,7 +1110,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bb8cd4a70c1d2ff408c5f25991e9875b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BlockType
-  tate: 000000000000000000000000
 --- !u!4 &1385147501
 Transform:
   m_ObjectHideFlags: 0
@@ -1376,7 +1434,8 @@ PrefabInstance:
       propertyPath: m_TargetTexture
       value: 
       objectReference: {fileID: 8400000, guid: 3e9ab93a701f91949af3c8fa8a40bb21, type: 2}
-    m_RemovedComponents: []
+    m_RemovedComponents:
+    - {fileID: 6596503160745718824, guid: 83de578c7fa1ea0459dd3fddc311053e, type: 3}
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents: []
@@ -1400,3 +1459,4 @@ SceneRoots:
   - {fileID: 1333361491461131883}
   - {fileID: 1702403806}
   - {fileID: 1151387294}
+  - {fileID: 695853365}
