@@ -37,7 +37,7 @@ public class DropManeger : MonoBehaviour
         blocks[2] = Block_3;
         blocks[3] = Block_4;
         blocks[4] = Block_5;
-        generator = new BlockGenerator();
+        generator = this.GetComponent<BlockGenerator>();
 
 
 
@@ -54,9 +54,22 @@ public class DropManeger : MonoBehaviour
             //Debug.Log(cooldownTimer);
         }else if (cooldownTimer <= 0)
         {
-            //Block_Seisei();
-            generator.BlockGen(1,DropPoint);
-            cooldownTimer = cooldown;
+            if (dodaiDroped == true)
+            {
+                if (Blockinstantiated == false)
+                {
+                    //Block_Seisei();
+                    generator.BlockGen(1,DropPoint);
+                    //int i =   UnityEngine.Random.Range(0, blocks.Length);
+                    //GameObject Block = Instantiate(blocks[i], DropPoint.position,Quaternion.identity);
+                    //Block.GetComponent<Rigidbody2D>().bodyType = RigidbodyType2D.Kinematic;
+                    NowBlock = Block;
+                    Blockinstantiated = true;
+                }
+                //Debug.Log("壁生成");
+                cooldownTimer = cooldown;
+           
+            }
         }
 
         
@@ -68,6 +81,7 @@ public class DropManeger : MonoBehaviour
         {
             if (Blockinstantiated == false)
             {
+                //generator.BlockGen(1,DropPoint);
                 int i =   UnityEngine.Random.Range(0, blocks.Length);
                 GameObject Block = Instantiate(blocks[i], DropPoint.position,Quaternion.identity);
                 Block.GetComponent<Rigidbody2D>().bodyType = RigidbodyType2D.Kinematic;

@@ -10,11 +10,13 @@ GameObject:
   m_Component:
   - component: {fileID: 8149758477334222291}
   - component: {fileID: 2022960177612253516}
-  - component: {fileID: 207478099795088185}
   - component: {fileID: 1121416409893996159}
-  m_Layer: 0
+  - component: {fileID: 5244761620372095399}
+  - component: {fileID: -300166266269811583}
+  - component: {fileID: 2627258542524361841}
+  m_Layer: 7
   m_Name: Block
-  m_TagString: Untagged
+  m_TagString: Block
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -98,33 +100,6 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
---- !u!50 &207478099795088185
-Rigidbody2D:
-  serializedVersion: 5
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 5964193304682954798}
-  m_BodyType: 0
-  m_Simulated: 1
-  m_UseFullKinematicContacts: 0
-  m_UseAutoMass: 0
-  m_Mass: 1
-  m_LinearDamping: 0
-  m_AngularDamping: 0.05
-  m_GravityScale: 1
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_Interpolate: 0
-  m_SleepingMode: 1
-  m_CollisionDetection: 0
-  m_Constraints: 0
 --- !u!60 &1121416409893996159
 PolygonCollider2D:
   m_ObjectHideFlags: 0
@@ -177,6 +152,42 @@ PolygonCollider2D:
       - {x: 1.635, y: 1.6999999}
       - {x: 1.5849999, y: 1.76}
   m_UseDelaunayMesh: 1
+--- !u!114 &5244761620372095399
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5964193304682954798}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c3adda34cde8ec341bcffe126a077d96, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Block
+--- !u!114 &-300166266269811583
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5964193304682954798}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 45635b7c2cbb4c045aaafe85d4d9b53f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::JadgeDroped
+--- !u!114 &2627258542524361841
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5964193304682954798}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 280319aa19cc5d5418a223189d203ae4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::takasahantei
 --- !u!1 &6309215959454895575
 GameObject:
   m_ObjectHideFlags: 0

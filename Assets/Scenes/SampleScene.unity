@@ -612,6 +612,14 @@ PrefabInstance:
       propertyPath: m_Name
       value: "\u571F\u53F0"
       objectReference: {fileID: 0}
+    - target: {fileID: 1417124422270572091, guid: 8475e9248aa1a7c4fa09916b7bf34e39, type: 3}
+      propertyPath: m_TagString
+      value: Grand
+      objectReference: {fileID: 0}
+    - target: {fileID: 5241478589154503214, guid: 8475e9248aa1a7c4fa09916b7bf34e39, type: 3}
+      propertyPath: m_BodyType
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 6388420923716742402, guid: 8475e9248aa1a7c4fa09916b7bf34e39, type: 3}
       propertyPath: m_LocalPosition.x
       value: -0.23
