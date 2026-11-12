@@ -40,6 +40,15 @@ public class BlockType:MonoBehaviour
         {0,1,1,0},
         {0,0,1,0}
     };
+    private int[,] block05= new int[5, 5]
+    {
+        {0,0,0,0,0 },
+        {0,0,0,0,0},
+        {0,1,1,0,0},
+        {0,0,1,0,0},
+        {0,1,1,0,0}
+        
+    };
 
     public int[,] GetBlockShape(int num)
     {

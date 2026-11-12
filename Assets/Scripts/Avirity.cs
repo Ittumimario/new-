@@ -11,6 +11,7 @@ public class Avirity : MonoBehaviour
         DropManeger = GameObject.Find("DropManeger").GetComponent<DropManeger>();
         Debug.Log("スキル発動");
         Debug.Log("現在のブロック" + DropManeger.NowBlock.name);
+        GameObject[] NowBlockChildren = new GameObject[DropManeger.NowBlock.transform.childCount];
         Kyouka(DropManeger.NowBlock.transform.GetComponentInChildren<Transform>());
     }
 

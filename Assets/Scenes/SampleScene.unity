@@ -620,6 +620,10 @@ PrefabInstance:
       propertyPath: m_BodyType
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 5241478589154503214, guid: 8475e9248aa1a7c4fa09916b7bf34e39, type: 3}
+      propertyPath: m_CollisionDetection
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 6388420923716742402, guid: 8475e9248aa1a7c4fa09916b7bf34e39, type: 3}
       propertyPath: m_LocalPosition.x
       value: -0.23

@@ -4,15 +4,15 @@ public class BlockGenerator : MonoBehaviour
 {
     [SerializeField] private GameObject blockPrefab;
     [SerializeField] private BlockType blockType;
-
-    public void BlockGen(int num, Transform dropPoint)
+    private GameObject block; 
+    public GameObject BlockGen(int num, Transform dropPoint)
     {
+        Debug.Log("Drop_X" + dropPoint.position.x + "Drop_Y" + dropPoint.position.y);
         GameObject parentBlock = new GameObject("ParentBlock");
         parentBlock.AddComponent<Rigidbody2D>().bodyType = RigidbodyType2D.Kinematic;
         parentBlock.AddComponent<JadgeDroped>();
         parentBlock.AddComponent<MoveBlock>();
         parentBlock.AddComponent<Block>();
-        parentBlock.AddComponent<JadgeDroped>();
         parentBlock.GetComponent<Rigidbody2D>().angularDamping = 3;
         parentBlock.GetComponent<Rigidbody2D>().collisionDetectionMode = CollisionDetectionMode2D.Continuous;
         parentBlock.tag = "Block";
@@ -28,7 +28,9 @@ public class BlockGenerator : MonoBehaviour
 
         float blockHeight =
             blockPrefab.GetComponent<Renderer>().bounds.size.y;
-
+        // 配列全体の中心位置を計算
+        float offsetX = (width * blockWidth) / 2f;
+        float offsetY = (height * blockHeight) / 2f;
         // 配列を左上から順番に調べる
         for (int y = 0; y < height; y++)
         {
@@ -40,9 +42,10 @@ public class BlockGenerator : MonoBehaviour
                 {
                     Vector3 position = dropPoint.position;
 
-                    position.x += x * blockWidth;
-                    position.y -= y * blockHeight;
-                    GameObject block = Instantiate(
+                    // 中心がDropPointになるように補正
+                    position.x += (x + 0.5f) * blockWidth - offsetX;
+                    position.y -= (y + 0.5f) * blockHeight - offsetY;
+                    block = Instantiate(
                         blockPrefab,
                         position,
                         Quaternion.identity,
@@ -54,8 +57,11 @@ public class BlockGenerator : MonoBehaviour
                 
             }
         }
+        GameObject Kyouka_Hantei = new GameObject("Kyouka_Hantei");
+        Kyouka_Hantei.transform.SetParent(parentBlock.transform);
+        Kyouka_Hantei.tag = "MikyoukaBlock";
         //
         //
-        
+        return parentBlock;
     }
 }
