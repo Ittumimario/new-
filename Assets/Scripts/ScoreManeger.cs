@@ -9,13 +9,16 @@ public class ScoreManeger : MonoBehaviour
     private GameObject MaxObject;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
-    {   
+    {
+        scoreText.GetComponent<TextMeshProUGUI>().text = "0 M";
     }
 
     // Update is called once per frame
-    void Update()
+   
+
+    public void Score(GameObject MaxObject)
     {
-        MaxObject = heightCheck.GetMaxObject();
-        scoreText.GetComponent<TextMeshProUGUI>().text = (MaxObject.transform.position.y * -1).ToString();
+        scoreText.GetComponent<TextMeshProUGUI>().text = MaxObject.transform.position.y.ToString();
     }
 }
+//(MaxObject.transform.position.y * -1).

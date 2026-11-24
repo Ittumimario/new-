@@ -1,12 +1,16 @@
 using System;
 using UnityEngine;
+using UnityEngine.SocialPlatforms.Impl;
 
 public class JadgeDroped : MonoBehaviour
 {
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     GameObject DropManeger;
     private Collider2D boxCollider2D;
-    private Avirity avirity; 
+    private Avirity avirity;
+    private GameObject MaxObject;
+    private HeightCheck heightCheck;
+    private Score score;
     private void Start()
     {
         DropManeger = GameObject.Find("DropManeger");
@@ -38,6 +42,8 @@ public class JadgeDroped : MonoBehaviour
                         
                     }
                 }
+                MaxObject = heightCheck.GetMaxObject();
+                score.
             }
             
             
