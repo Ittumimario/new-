@@ -4,6 +4,8 @@ public class BlockGenerator : MonoBehaviour
 {
     [SerializeField] private GameObject blockPrefab;
     [SerializeField] private BlockType blockType;
+    [SerializeField] private HeightCheck heightCheck;
+    [SerializeField] private ScoreManeger score;
     private GameObject block; 
     public GameObject BlockGen(int num, Transform dropPoint)
     {
@@ -13,10 +15,17 @@ public class BlockGenerator : MonoBehaviour
         parentBlock.AddComponent<JadgeDroped>();
         parentBlock.AddComponent<MoveBlock>();
         parentBlock.AddComponent<Block>();
-        parentBlock.GetComponent<Rigidbody2D>().angularDamping = 3;
+        
+        parentBlock.GetComponent<Rigidbody2D>().mass = 5f;
+        parentBlock.GetComponent<Rigidbody2D>().linearDamping = 0.5f;
+        parentBlock.GetComponent<Rigidbody2D>().angularDamping = 5f;
         parentBlock.GetComponent<Rigidbody2D>().collisionDetectionMode = CollisionDetectionMode2D.Continuous;
+        parentBlock.GetComponent<Rigidbody2D>().interpolation = RigidbodyInterpolation2D.Interpolate;
         parentBlock.tag = "Block";
         parentBlock.layer = LayerMask.NameToLayer("Block");
+        JadgeDroped jadgeDroped = parentBlock.GetComponent<JadgeDroped>();
+        jadgeDroped.SetHeightCheck(heightCheck);
+        jadgeDroped.SetScoreManeger(score);
         blockType = new BlockType();
         // 配列の縦と横の大きさを取得
         int height = blockType.GetBlockShape(num).GetLength(0);
@@ -60,8 +69,6 @@ public class BlockGenerator : MonoBehaviour
         GameObject Kyouka_Hantei = new GameObject("Kyouka_Hantei");
         Kyouka_Hantei.transform.SetParent(parentBlock.transform);
         Kyouka_Hantei.tag = "MikyoukaBlock";
-        //
-        //
         return parentBlock;
     }
 }

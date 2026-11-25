@@ -1,6 +1,7 @@
 using System.Linq;
 using Unity.VisualScripting;
 using UnityEngine;
+using System.Collections.Generic;
 
 public class HeightCheck : MonoBehaviour
 {
@@ -11,12 +12,13 @@ public class HeightCheck : MonoBehaviour
     private float this_Gameobject_x;
     private float speed = 10f;
     [SerializeField] GameObject DropManeger;
-    private GameObject[] Blocks;
+    public List<GameObject> Blocks;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
         Raidir = 1;
         this_Gameobject_x = this.gameObject.transform.position.x;
+        Blocks = new List<GameObject>();
     }
 
     // Update is called once per frame
@@ -35,25 +37,28 @@ public class HeightCheck : MonoBehaviour
         }
         Debug.Log(Block_Y.Max());
         */
+    /*
         bool Block_Droped = DropManeger.GetComponent<DropManeger>().GetBlockDroped();
         if (Block_Droped == true)
         {
-            Blocks  = GameObject.FindGameObjectsWithTag("Grand");
+            Blocks.Add(GameObject.FindGameObjectsWithTag("Grand")[0]);
             //Debug.Log(GetMaxObject().name);
 
         }
+        */
     }
+    
     public GameObject GetMaxObject()
     {
         GameObject MaxHeightObject = Blocks[0];
-        for (int i = 1; i < Blocks.Length; i++)
+        for (int i = 1; i < Blocks.Count; i++)
         {
             if (Blocks[i].transform.position.y > MaxHeightObject.transform.position.y)
             {
                 MaxHeightObject = Blocks[i];
             }
         }
-
+        Debug.Log("リストの数は" + Blocks.Count　);
         return MaxHeightObject;
     }
 }

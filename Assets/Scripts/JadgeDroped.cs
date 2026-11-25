@@ -8,13 +8,24 @@ public class JadgeDroped : MonoBehaviour
     GameObject DropManeger;
     private Collider2D boxCollider2D;
     private Avirity avirity;
+    [SerializeField]private HeightCheck heightCheck;
+    [SerializeField]private ScoreManeger score;
     private GameObject MaxObject;
-    private HeightCheck heightCheck;
-    private Score score;
     private void Start()
     {
         DropManeger = GameObject.Find("DropManeger");
         avirity = new Avirity();
+        
+    }
+
+    public void SetHeightCheck(HeightCheck heightCheck)
+    {
+        this.heightCheck = heightCheck;
+    }
+
+    public void SetScoreManeger(ScoreManeger score)
+    {
+        this.score = score;
     }
     private void OnCollisionEnter2D(Collision2D other)
     {
@@ -42,8 +53,10 @@ public class JadgeDroped : MonoBehaviour
                         
                     }
                 }
+                heightCheck.Blocks.Add(this.gameObject);
                 MaxObject = heightCheck.GetMaxObject();
-                score.
+                score.UpdateScore(MaxObject);
+                
             }
             
             

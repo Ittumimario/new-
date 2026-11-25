@@ -1,4 +1,6 @@
+using TMPro;
 using UnityEngine;
+using UnityEngine.SocialPlatforms.Impl;
 
 public class CheckPoint : MonoBehaviour
 {
@@ -11,6 +13,7 @@ public class CheckPoint : MonoBehaviour
     Vector3 MainCameraPos;
     private Vector3 DropPointPos;
     private GameObject DropPoint;
+    [SerializeField] private ScoreManeger score;
     void Start()
     {
         HeightCheck = HeightCheck.GetComponent<HeightCheck>();
@@ -46,6 +49,7 @@ public class CheckPoint : MonoBehaviour
         {
             Debug.Log("チェックポイント到達" + other.name);
             Blocc_Enter_CheckPoint = true;
+          score.SetBairitu(score.GetBairitu() + 0.3f);
         }
       
         

@@ -4,9 +4,10 @@ public class ScoreManeger : MonoBehaviour
 {
     
     [SerializeField] private TextMeshProUGUI scoreText;
-    [SerializeField] private HeightCheck heightCheck;
 
-    private GameObject MaxObject;
+    private int score;
+
+    private float bairitu = 1.0f;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -16,9 +17,21 @@ public class ScoreManeger : MonoBehaviour
     // Update is called once per frame
    
 
-    public void Score(GameObject MaxObject)
+    public void UpdateScore(GameObject MaxObject)
     {
-        scoreText.GetComponent<TextMeshProUGUI>().text = MaxObject.transform.position.y.ToString();
+        
+        scoreText.GetComponent<TextMeshProUGUI>().text = (score +100 * bairitu ) .ToString();
+        
+    }
+
+    public float GetBairitu()
+    {
+        return this.bairitu;
+    }
+
+    public void SetBairitu(float bairitu)
+    {
+        this.bairitu = bairitu;
     }
 }
 //(MaxObject.transform.position.y * -1).
