@@ -6,6 +6,7 @@ public class BlockGenerator : MonoBehaviour
     [SerializeField] private BlockType blockType;
     [SerializeField] private HeightCheck heightCheck;
     [SerializeField] private ScoreManeger score;
+    private GamengaiHantei gamengaiHantei;
     private GameObject block; 
     public GameObject BlockGen(int num, Transform dropPoint)
     {
@@ -15,12 +16,15 @@ public class BlockGenerator : MonoBehaviour
         parentBlock.AddComponent<JadgeDroped>();
         parentBlock.AddComponent<MoveBlock>();
         parentBlock.AddComponent<Block>();
-        
+        //parentBlock.AddComponent<GamengaiHantei>();
+        //gamengaiHantei = parentBlock.GetComponent<GamengaiHantei>();
+        //gamengaiHantei.scoreManeger = score;
         parentBlock.GetComponent<Rigidbody2D>().mass = 5f;
         parentBlock.GetComponent<Rigidbody2D>().linearDamping = 0.5f;
         parentBlock.GetComponent<Rigidbody2D>().angularDamping = 5f;
         parentBlock.GetComponent<Rigidbody2D>().collisionDetectionMode = CollisionDetectionMode2D.Continuous;
         parentBlock.GetComponent<Rigidbody2D>().interpolation = RigidbodyInterpolation2D.Interpolate;
+        parentBlock.GetComponent<CompositeCollider2D>();
         parentBlock.tag = "Block";
         parentBlock.layer = LayerMask.NameToLayer("Block");
         JadgeDroped jadgeDroped = parentBlock.GetComponent<JadgeDroped>();

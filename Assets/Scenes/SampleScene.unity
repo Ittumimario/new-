@@ -119,6 +119,78 @@ NavMeshSettings:
     debug:
       m_Flags: 0
   m_NavMeshData: {fileID: 0}
+--- !u!1 &7523488
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 7523489}
+  - component: {fileID: 7523491}
+  - component: {fileID: 7523490}
+  m_Layer: 5
+  m_Name: RawImage
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &7523489
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7523488}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 0.99293, y: 0.9631421, z: 0.99293}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 2113342025}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0.5, y: 0.5}
+  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchoredPosition: {x: 262, y: 46}
+  m_SizeDelta: {x: 275.22, y: 369.71}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &7523490
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7523488}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1344c3c82d62a2a41a3576d8abb8e3ea, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.RawImage
+  m_Material: {fileID: 0}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_RaycastTarget: 1
+  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
+  m_Maskable: 1
+  m_OnCullStateChanged:
+    m_PersistentCalls:
+      m_Calls: []
+  m_Texture: {fileID: 8400000, guid: 3e9ab93a701f91949af3c8fa8a40bb21, type: 2}
+  m_UVRect:
+    serializedVersion: 2
+    x: 0
+    y: 0
+    width: 1
+    height: 1
+--- !u!222 &7523491
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7523488}
+  m_CullTransparentMesh: 1
 --- !u!1 &151671697
 GameObject:
   m_ObjectHideFlags: 0
@@ -199,6 +271,7 @@ MonoBehaviour:
   Angle: 0
   Raidir: 0
   DropManeger: {fileID: 1045825138}
+  Blocks: []
 --- !u!1 &340431013
 GameObject:
   m_ObjectHideFlags: 0
@@ -349,7 +422,7 @@ Camera:
   far clip plane: 1000
   field of view: 34
   orthographic: 1
-  orthographic size: 10
+  orthographic size: 20
   m_Depth: -1
   m_CullingMask:
     serializedVersion: 2
@@ -411,6 +484,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CheckPoint
   HeightCheck: {fileID: 223514031}
+  score: {fileID: 639477204}
 --- !u!4 &582327911
 Transform:
   m_ObjectHideFlags: 0
@@ -460,7 +534,7 @@ BoxCollider2D:
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: 1.1416249, y: 0}
+  m_Offset: {x: 0.17959213, y: 0}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0, y: 0}
@@ -470,7 +544,7 @@ BoxCollider2D:
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
-  m_Size: {x: 22.908463, y: 1}
+  m_Size: {x: 58.916008, y: 1}
   m_EdgeRadius: 0
 --- !u!1 &619394800
 GameObject:
@@ -586,7 +660,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ScoreManeger
   scoreText: {fileID: 1605191840}
-  heightCheck: {fileID: 223514031}
 --- !u!4 &639477205
 Transform:
   m_ObjectHideFlags: 0
@@ -676,7 +749,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6388420923716742402, guid: 8475e9248aa1a7c4fa09916b7bf34e39, type: 3}
       propertyPath: m_LocalPosition.y
-      value: -4.6
+      value: -14.3
       objectReference: {fileID: 0}
     - target: {fileID: 6388420923716742402, guid: 8475e9248aa1a7c4fa09916b7bf34e39, type: 3}
       propertyPath: m_LocalPosition.z
@@ -829,7 +902,7 @@ Transform:
   m_GameObject: {fileID: 963376111}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -0.4588, y: -7.12, z: 0}
+  m_LocalPosition: {x: -0.4588, y: -16.82, z: 0}
   m_LocalScale: {x: 3.738611, y: 1.9719758, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -1004,6 +1077,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::BlockGenerator
   blockPrefab: {fileID: 5964193304682954798, guid: d3ed9663cf2e03f44b66153a54d50a9e, type: 3}
   blockType: {fileID: 695853364}
+  heightCheck: {fileID: 223514031}
+  score: {fileID: 639477204}
 --- !u!1 &1151387292
 GameObject:
   m_ObjectHideFlags: 0
@@ -1078,6 +1153,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ea122fea8a1bc3f45bf7f58745b1ffca, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GamengaiHantei
+  scoreManeger: {fileID: 639477204}
 --- !u!61 &1248286530
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -1112,7 +1188,7 @@ BoxCollider2D:
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: -3.0085678, y: 0}
+  m_Offset: {x: -2.4588375, y: 0}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0, y: 0}
@@ -1122,7 +1198,7 @@ BoxCollider2D:
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
-  m_Size: {x: 39.894608, y: 1}
+  m_Size: {x: 75.62727, y: 1}
   m_EdgeRadius: 0
 --- !u!4 &1248286531
 Transform:
@@ -1133,7 +1209,7 @@ Transform:
   m_GameObject: {fileID: 1248286528}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 3.00492, y: -10.53, z: 0}
+  m_LocalPosition: {x: 2.5, y: -20.6, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -1217,7 +1293,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 282, y: 153}
+  m_AnchoredPosition: {x: -282.25006, y: 152.63}
   m_SizeDelta: {x: 239.1, y: 117.34}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1605191840
@@ -1494,6 +1570,7 @@ RectTransform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 1605191839}
+  - {fileID: 7523489}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
@@ -1557,6 +1634,10 @@ PrefabInstance:
       propertyPath: m_TargetTexture
       value: 
       objectReference: {fileID: 8400000, guid: 3e9ab93a701f91949af3c8fa8a40bb21, type: 2}
+    - target: {fileID: 5999413910515450069, guid: 83de578c7fa1ea0459dd3fddc311053e, type: 3}
+      propertyPath: orthographic size
+      value: 30
+      objectReference: {fileID: 0}
     m_RemovedComponents:
     - {fileID: 6596503160745718824, guid: 83de578c7fa1ea0459dd3fddc311053e, type: 3}
     m_RemovedGameObjects: []

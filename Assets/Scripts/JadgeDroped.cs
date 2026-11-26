@@ -55,7 +55,8 @@ public class JadgeDroped : MonoBehaviour
                 }
                 heightCheck.Blocks.Add(this.gameObject);
                 MaxObject = heightCheck.GetMaxObject();
-                score.UpdateScore(MaxObject);
+                score.AddScore();
+                score.DisplayScore();
                 
             }
             

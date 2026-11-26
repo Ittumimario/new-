@@ -5,25 +5,43 @@ public class ScoreManeger : MonoBehaviour
     
     [SerializeField] private TextMeshProUGUI scoreText;
 
-    private int score;
+    private float score;
 
     private float bairitu = 1.0f;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        scoreText.GetComponent<TextMeshProUGUI>().text = "0 M";
+        scoreText.GetComponent<TextMeshProUGUI>().text = "0";
     }
 
     // Update is called once per frame
    
 
-    public void UpdateScore(GameObject MaxObject)
+    public void AddScore()
     {
-        
-        scoreText.GetComponent<TextMeshProUGUI>().text = (score +100 * bairitu ) .ToString();
+        score = score + 100 * bairitu;
+       
         
     }
 
+    public void DecreaseScore()
+    {
+        score = score - 100;
+    }
+
+    public void DisplayScore()
+    {
+        scoreText.GetComponent<TextMeshProUGUI>().text = ( score) .ToString();
+    }
+    public float GetScore()
+    {
+        return this.score;
+    }
+
+    public float SetScore(float score)
+    {
+        return this.score;
+    }
     public float GetBairitu()
     {
         return this.bairitu;

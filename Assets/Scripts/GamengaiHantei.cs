@@ -2,11 +2,12 @@ using UnityEngine;
 
 public class GamengaiHantei : MonoBehaviour
 {
-    
+    [SerializeField] public ScoreManeger scoreManeger;
+    private float score;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        
+        score = scoreManeger.GetScore();
     }
 
     // Update is called once per frame
@@ -17,7 +18,15 @@ public class GamengaiHantei : MonoBehaviour
 
     private void OnTriggerEnter2D(Collider2D collision)
     {
-        Destroy(collision.gameObject);
-        Debug.Log("画面外に落ちました");
+        
+        if (collision.transform.parent.transform.parent.tag == "Grand")
+        {
+            Destroy(collision.gameObject);
+            Debug.Log("画面外に落ちました");
+            scoreManeger.DecreaseScore();
+            scoreManeger.DisplayScore();
+        }
+       
+
     }
 }
