@@ -34,7 +34,8 @@ public class BlockGenerator : MonoBehaviour
         // 配列の縦と横の大きさを取得
         int height = blockType.GetBlockShape(num).GetLength(0);
         int width = blockType.GetBlockShape(num).GetLength(1);
-
+        Debug.Log("配列の縦"　+ height);
+        Debug.Log("配列の横" + width);
         // ブロック1個分の大きさ
         float blockWidth =
             blockPrefab.GetComponent<Renderer>().bounds.size.x;

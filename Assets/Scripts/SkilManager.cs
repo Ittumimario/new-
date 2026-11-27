@@ -15,6 +15,7 @@ public class SkilManager : MonoBehaviour
 
     private void Update()
     {
+        /*
         Debug.Log("Skil_CanUse : " +  Skil_CanUse);
         if (Input.GetKey(KeyCode.E) && Skil_CanUse == true)
         {
@@ -28,6 +29,8 @@ public class SkilManager : MonoBehaviour
             Skil_CanUse = true;
             Debug.Log("Skil_CanUse : " +  Skil_CanUse);
         }
+        */
     }
+    
     
 }

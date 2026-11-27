@@ -49,7 +49,24 @@ public class BlockType:MonoBehaviour
         {0,1,1,0,0}
         
     };
-
+    private int[,] block06= new int[5, 5]
+    {
+        {0,0,0,0,0 },
+        {0,0,0,0,0},
+        {0,1,1,0,0},
+        {0,1,1,1,1},
+        {0,1,1,1,1}
+        
+    };
+    private int[,] block07= new int[5, 5]
+    {
+        {1,0,0,0,1 },
+        {0,1,0,1,0},
+        {0,0,1,0,0},
+        {0,1,0,1,0},
+        {1,0,0,0,1}
+        
+    };
     public int[,] GetBlockShape(int num)
     {
         if (num == 1)
@@ -64,7 +81,17 @@ public class BlockType:MonoBehaviour
         }else if (num == 4)
         {
             return this.block04;
+        }else if (num == 5)
+        {
+            return this.block05;
+        }else if (num == 6)
+        {
+            return this.block06;
+        }else if (num == 7)
+        {
+            return this.block07;
         }
+
 
         return this.block00;
     }

@@ -61,8 +61,8 @@ public class DropManeger : MonoBehaviour
                 if (Blockinstantiated == false)
                 {
                     //Block_Seisei();
-                    int i =   UnityEngine.Random.Range(1, 5);
-                    
+                    int i =   UnityEngine.Random.Range(1, 7);
+                    Debug.Log("ブロックのタイプ:" + i);
                     //int i =   UnityEngine.Random.Range(0, blocks.Length);
                     //GameObject Block = Instantiate(blocks[i], DropPoint.position,Quaternion.identity);
                     //Block.GetComponent<Rigidbody2D>().bodyType = RigidbodyType2D.Kinematic;
