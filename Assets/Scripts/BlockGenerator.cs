@@ -19,7 +19,7 @@ public class BlockGenerator : MonoBehaviour
         //parentBlock.AddComponent<GamengaiHantei>();
         //gamengaiHantei = parentBlock.GetComponent<GamengaiHantei>();
         //gamengaiHantei.scoreManeger = score;
-        parentBlock.GetComponent<Rigidbody2D>().mass = 5f;
+        parentBlock.GetComponent<Rigidbody2D>().mass = 0f;
         parentBlock.GetComponent<Rigidbody2D>().linearDamping = 0.5f;
         parentBlock.GetComponent<Rigidbody2D>().angularDamping = 5f;
         parentBlock.GetComponent<Rigidbody2D>().collisionDetectionMode = CollisionDetectionMode2D.Continuous;

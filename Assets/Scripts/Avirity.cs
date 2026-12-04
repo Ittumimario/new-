@@ -23,7 +23,7 @@ public class Avirity : MonoBehaviour
             {
                 item.tag = "KyoukaBlock";
                 Kyouka_Suru_Block.GetComponent<Rigidbody2D>().constraints = RigidbodyConstraints2D.FreezeRotation;
-                Kyouka_Suru_Block.GetComponent<Rigidbody2D>().bodyType = RigidbodyType2D.Kinematic;
+                //Kyouka_Suru_Block.GetComponent<Rigidbody2D>().bodyType = RigidbodyType2D.Kinematic;
             }
         }
     }
