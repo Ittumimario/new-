@@ -13,10 +13,16 @@ public class JadgeDroped : MonoBehaviour
     private GameObject MaxObject;
     private bool isJudged = false;
     
-
+/*
     private void OnCollisionStay2D(Collision2D other)
     {
+        Debug.Log(this.gameObject.name);
         TryJudgeDroped(other);
+        if (this.isJudged == true)
+        {
+            
+            Debug.Log(this.gameObject.name + "地面についた");
+        }
     }
 
     private void TryJudgeDroped(Collision2D other)
@@ -43,6 +49,7 @@ public class JadgeDroped : MonoBehaviour
         // SetBlockDroped(true)、bodyType = Dynamic、タグを Grand に変更、
         // HeightCheck、Score の加算 など
     }
+    */
     private void Start()
     {
         DropManeger = GameObject.Find("DropManeger");
@@ -59,9 +66,10 @@ public class JadgeDroped : MonoBehaviour
     {
         this.score = score;
     }
+    
     private void OnCollisionEnter2D(Collision2D other)
     {
-        TryJudgeDroped(other);
+        //TryJudgeDroped(other);
         if (isJudged == true)
         {
             Debug.Log("地面についた");
@@ -117,4 +125,5 @@ public class JadgeDroped : MonoBehaviour
             }
         }
     }
+    
 }

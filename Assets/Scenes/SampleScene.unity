@@ -947,9 +947,13 @@ PrefabInstance:
       propertyPath: m_TagString
       value: Grand
       objectReference: {fileID: 0}
+    - target: {fileID: 1654254296418632020, guid: 8475e9248aa1a7c4fa09916b7bf34e39, type: 3}
+      propertyPath: m_Enabled
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 5241478589154503214, guid: 8475e9248aa1a7c4fa09916b7bf34e39, type: 3}
       propertyPath: m_BodyType
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 5241478589154503214, guid: 8475e9248aa1a7c4fa09916b7bf34e39, type: 3}
       propertyPath: m_CollisionDetection
@@ -995,10 +999,14 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
-    m_RemovedComponents: []
+    m_RemovedComponents:
+    - {fileID: 1654254296418632020, guid: 8475e9248aa1a7c4fa09916b7bf34e39, type: 3}
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 1417124422270572091, guid: 8475e9248aa1a7c4fa09916b7bf34e39, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 2118570093}
   m_SourcePrefab: {fileID: 100100000, guid: 8475e9248aa1a7c4fa09916b7bf34e39, type: 3}
 --- !u!1 &963376111
 GameObject:
@@ -1837,6 +1845,25 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0, y: 0}
+--- !u!1 &2118570087 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 1417124422270572091, guid: 8475e9248aa1a7c4fa09916b7bf34e39, type: 3}
+  m_PrefabInstance: {fileID: 927085218}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &2118570093
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2118570087}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 45635b7c2cbb4c045aaafe85d4d9b53f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::JadgeDroped
+  heightCheck: {fileID: 0}
+  score: {fileID: 0}
 --- !u!1001 &1333361491461131883
 PrefabInstance:
   m_ObjectHideFlags: 0
