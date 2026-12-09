@@ -4,6 +4,7 @@ using UnityEngine.InputSystem;
 public class MoveBlock : MonoBehaviour
 {
     private float Speed = 2f;
+    private float rotateSpeed = 10f; 
     private float DownSpeed = 10f;
     
    
@@ -23,10 +24,17 @@ public class MoveBlock : MonoBehaviour
                 this.transform.position += new Vector3(-1, 0, 0) * Time.deltaTime * Speed;
             }
 
-            if (Input.GetKey(KeyCode.DownArrow))
+            if (Input.GetKey(KeyCode.Q))
             {
-                this.transform.position += new Vector3(0, -1, 0) * Time.deltaTime * DownSpeed;
+                this.transform.RotateAround(this.transform.position,90 * Time.deltaTime);
             }
+
+            if (Input.GetKey(KeyCode.E))
+            {
+                this.transform.Rotate(0f, 0f, -rotateSpeed * Time.deltaTime);
+            }
+
+            
         }
         
     }

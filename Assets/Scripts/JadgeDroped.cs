@@ -1,7 +1,7 @@
 using System;
 using UnityEngine;
 using UnityEngine.SocialPlatforms.Impl;
-
+using UnityEngine.InputSystem;
 public class JadgeDroped : MonoBehaviour
 {
     // Start is called once before the first execution of Update after the MonoBehaviour is created
@@ -13,7 +13,9 @@ public class JadgeDroped : MonoBehaviour
     private GameObject MaxObject;
     private bool isJudged = false;
     
-/*
+
+   
+   /* 
     private void OnCollisionStay2D(Collision2D other)
     {
         Debug.Log(this.gameObject.name);
@@ -24,6 +26,7 @@ public class JadgeDroped : MonoBehaviour
             Debug.Log(this.gameObject.name + "地面についた");
         }
     }
+    /*
 
     private void TryJudgeDroped(Collision2D other)
     {
@@ -69,9 +72,6 @@ public class JadgeDroped : MonoBehaviour
     
     private void OnCollisionEnter2D(Collision2D other)
     {
-        //TryJudgeDroped(other);
-        if (isJudged == true)
-        {
             Debug.Log("地面についた");
             if (other.gameObject.tag == "Grand")
             {
@@ -85,7 +85,7 @@ public class JadgeDroped : MonoBehaviour
                         DropManeger.GetComponent<DropManeger>().SetBlockInstantiated(false);
                     }
 
-                    this.GetComponent<Rigidbody2D>().bodyType = RigidbodyType2D.Dynamic;
+                    
                     Transform transfomChild = this.gameObject.transform.GetComponentInChildren<Transform>();
                     foreach (Transform item in transfomChild)
                     {
@@ -123,6 +123,15 @@ public class JadgeDroped : MonoBehaviour
                 DropManeger.GetComponent<DropManeger>().SetBlockDroped(true);
                 Debug.Log(DropManeger.GetComponent<DropManeger>().GetBlockDroped());
             }
+        
+    }
+
+    private void Update()
+    {
+        if (Input.GetKey(KeyCode.Space))
+        {
+            Debug.Log("スペースキーが押されました");
+            this.GetComponent<Rigidbody2D>().bodyType = RigidbodyType2D.Dynamic;
         }
     }
     
