@@ -6,8 +6,8 @@ public class takasahantei : MonoBehaviour
     BoxCollider2D boxCollider2D;
     void Start()
     {
-        boxCollider2D = this.gameObject.GetComponent<BoxCollider2D>();
-        boxCollider2D.enabled = false;
+        //boxCollider2D = this.gameObject.GetComponent<BoxCollider2D>();
+        //boxCollider2D.enabled = false;
     }
 
     // Update is called once per frame
