@@ -8,6 +8,7 @@ public class MoveBlock : MonoBehaviour
     private float DownSpeed = 10f;
     private CompositeCollider2D collider;
     private Vector3 Center;
+   
 
     //private Co collider2D;
     private void Start()
@@ -41,8 +42,8 @@ public class MoveBlock : MonoBehaviour
             if (Input.GetKey(KeyCode.E))
             {
                 transform.RotateAround(Center, Vector3.forward, -rotateSpeed * Time.deltaTime);
-                
-                
+                GameManeger.Instance.objectState.objectState = ObjectState.State.drop;
+
             }
 
             

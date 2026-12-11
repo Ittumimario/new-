@@ -17,6 +17,7 @@ public class Life : MonoBehaviour
 
    public void DisplayHp()
    {
+      Debug.Log(this.Hp);
       HpTxt.text = this.Hp.ToString();
    }
 }

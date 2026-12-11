@@ -25,11 +25,12 @@ public class BlockGenerator : MonoBehaviour
         parentBlock.GetComponent<Rigidbody2D>().angularDamping = 5f;
         parentBlock.GetComponent<Rigidbody2D>().collisionDetectionMode = CollisionDetectionMode2D.Continuous;
         parentBlock.GetComponent<Rigidbody2D>().interpolation = RigidbodyInterpolation2D.Interpolate;
-        parentBlock.GetComponent<Rigidbody2D>().linearDamping = 2.5f;
+        parentBlock.GetComponent<Rigidbody2D>().linearDamping = 1f;
         
         //parentBlock.AddComponent<Renderer>();
         parentBlock.AddComponent<CompositeCollider2D>();
-        parentBlock.tag = "Block";
+        //parentBlock.AddComponent<ObjectState>();
+        parentBlock.tag = "ParentBlock";
         parentBlock.layer = LayerMask.NameToLayer("Block");
         JadgeDroped jadgeDroped = parentBlock.GetComponent<JadgeDroped>();
         jadgeDroped.SetHeightCheck(heightCheck);

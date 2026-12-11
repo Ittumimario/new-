@@ -45,13 +45,11 @@ public class CheckPoint : MonoBehaviour
 
     private void OnTriggerEnter2D(Collider2D other)
     {
-        if (other.gameObject.tag == "takasahantei")
+        if (other.gameObject.tag == "Grand" )
         {
             Debug.Log("チェックポイント到達" + other.name);
             Blocc_Enter_CheckPoint = true;
           score.SetBairitu(score.GetBairitu() + 0.3f);
         }
-      
-        
     }
 }
