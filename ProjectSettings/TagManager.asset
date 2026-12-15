@@ -16,6 +16,7 @@ TagManager:
   - MikyoukaBlock
   - MikyoukaBrock
   - RyaStartPoint
+  - ParentBlock
   layers:
   - Default
   - TransparentFX
