@@ -11,6 +11,8 @@ public class BlockGenerator : MonoBehaviour
     private float center;
     public GameObject BlockGen(int num, Transform dropPoint)
     {
+       
+        GameManeger.Instance.objectState.objectState = ObjectState.State.start;
         Debug.Log("Drop_X" + dropPoint.position.x + "Drop_Y" + dropPoint.position.y);
         GameObject parentBlock = new GameObject("ParentBlock");
         parentBlock.AddComponent<Rigidbody2D>().bodyType = RigidbodyType2D.Kinematic;

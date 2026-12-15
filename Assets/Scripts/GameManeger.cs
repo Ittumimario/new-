@@ -18,6 +18,7 @@ public class GameManeger : MonoBehaviour
         Instance = this;
         objectState = new ObjectState();
         DontDestroyOnLoad(gameObject);
+        objectState.objectState = ObjectState.State.none;
     }
 
     // Update is called once per frame

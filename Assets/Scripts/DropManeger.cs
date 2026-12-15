@@ -23,6 +23,26 @@ public class DropManeger : MonoBehaviour
     private GameObject[] blocks;
 
     private GameObject MaxObject;
+    public static DropManeger Instance { get; private set; }
+    private void Awake()
+    {
+        if (Instance != null && Instance != this)
+        {
+            // 既にいるなら、後から来た方を消す
+            Destroy(gameObject);
+            return;
+        }
+
+        Instance = this;
+        blocks = new GameObject[5];
+        blocks[0] = Block_1;
+        blocks[1] = Block_2;
+        blocks[2] = Block_3;
+        blocks[3] = Block_4;
+        blocks[4] = Block_5;
+        generator = this.GetComponent<BlockGenerator>();
+    }
+
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -33,31 +53,21 @@ public class DropManeger : MonoBehaviour
             dodaiDroped = true;
         }
         */
-        blocks = new GameObject[5];
-        blocks[0] = Block_1;
-        blocks[1] = Block_2;
-        blocks[2] = Block_3;
-        blocks[3] = Block_4;
-        blocks[4] = Block_5;
-        generator = this.GetComponent<BlockGenerator>();
-
-
-
-
     }
 
     // Update is called once per frame
     void Update()
     {
-        
+        Debug.Log("BlockInstantiated : " + Blockinstantiated);
         if (cooldownTimer > 0)
         {
             cooldownTimer -= Time.deltaTime;
             //Debug.Log(cooldownTimer);
         }else if (cooldownTimer <= 0)
         {
-                if (GameManeger.Instance.objectState.objectState != ObjectState.State.start)
+                if (GameManeger.Instance.objectState.objectState == ObjectState.State.none && Blockinstantiated == false)
                 {
+                    
                     //Block_Seisei();
                     int i =   UnityEngine.Random.Range(1, 7);
                     Debug.Log("ブロックのタイプ:" + i);
@@ -65,8 +75,8 @@ public class DropManeger : MonoBehaviour
                     //GameObject Block = Instantiate(blocks[i], DropPoint.position,Quaternion.identity);
                     //Block.GetComponent<Rigidbody2D>().bodyType = RigidbodyType2D.Kinematic;
                     NowBlock = generator.BlockGen(i,DropPoint);;
-                    GameManeger.Instance.objectState.objectState = ObjectState.State.start;
-                    //Blockinstantiated = true;
+                    GameManeger.Instance.objectState.objectState = ObjectState.State.move;
+                    
                     //Debug.Log(Blockinstantiated);
                 }
                 //Debug.Log("壁生成");

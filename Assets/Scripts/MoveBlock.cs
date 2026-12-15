@@ -42,7 +42,6 @@ public class MoveBlock : MonoBehaviour
             if (Input.GetKey(KeyCode.E))
             {
                 transform.RotateAround(Center, Vector3.forward, -rotateSpeed * Time.deltaTime);
-                GameManeger.Instance.objectState.objectState = ObjectState.State.drop;
 
             }
 

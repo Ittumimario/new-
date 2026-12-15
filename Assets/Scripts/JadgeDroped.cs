@@ -1,11 +1,12 @@
 using System;
+using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.SocialPlatforms.Impl;
 using UnityEngine.InputSystem;
 public class JadgeDroped : MonoBehaviour
 {
     // Start is called once before the first execution of Update after the MonoBehaviour is created
-    GameObject DropManeger;
+    //GameObject DropManeger;
     private Collider2D boxCollider2D;
     private Avirity avirity;
     [SerializeField]private HeightCheck heightCheck;
@@ -55,7 +56,7 @@ public class JadgeDroped : MonoBehaviour
     */
     private void Start()
     {
-        DropManeger = GameObject.Find("DropManeger");
+        //DropManeger = GameObject.Find("DropManeger");
         avirity = new Avirity();
         
     }
@@ -73,17 +74,24 @@ public class JadgeDroped : MonoBehaviour
     private void OnCollisionEnter2D(Collision2D other)
     {
             Debug.Log("地面についた");
+            GameManeger.Instance.objectState.objectState = ObjectState.State.none;
+            DropManeger.Instance.SetBlockDroped(false);
+            DropManeger.Instance.SetBlockInstantiated(false);
             if (other.gameObject.tag == "Grand")
             {
                 if (this.gameObject.tag == "Block")
                 {
+                    
+                    
                     this.GetComponent<Block>().SetBlockDroped(true);
                     boxCollider2D = this.gameObject.GetComponentInChildren<BoxCollider2D>();
                     boxCollider2D.enabled = true;
+                    /*
                     if (GameObject.Find("DropManeger") != null)
                     {
                         DropManeger.GetComponent<DropManeger>().SetBlockInstantiated(false);
                     }
+                    */
 
                     
                     Transform transfomChild = this.gameObject.transform.GetComponentInChildren<Transform>();
@@ -114,14 +122,14 @@ public class JadgeDroped : MonoBehaviour
 
                 if (this.gameObject.name == "土台")
                 {
-                    DropManeger.GetComponent<DropManeger>().SetDodaiDroped(true);
+                    DropManeger.Instance.GetComponent<DropManeger>().SetDodaiDroped(true);
                 }
             }
 
             if (GameObject.Find("DropManeger") != null)
             {
-                DropManeger.GetComponent<DropManeger>().SetBlockDroped(true);
-                Debug.Log(DropManeger.GetComponent<DropManeger>().GetBlockDroped());
+                DropManeger.Instance.GetComponent<DropManeger>().SetBlockDroped(true);
+                Debug.Log(DropManeger.Instance.GetComponent<DropManeger>().GetBlockDroped());
             }
         
     }
@@ -132,6 +140,8 @@ public class JadgeDroped : MonoBehaviour
         {
             Debug.Log("スペースキーが押されました");
             this.GetComponent<Rigidbody2D>().bodyType = RigidbodyType2D.Dynamic;
+            this.GetComponent<Block>().SetBlockDroped(true);
+            GameManeger.Instance.objectState.objectState = ObjectState.State.drop;
         }
     }
     
