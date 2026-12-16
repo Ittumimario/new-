@@ -36,7 +36,7 @@ public class BlockGenerator : MonoBehaviour
         parentBlock.layer = LayerMask.NameToLayer("Block");
         JadgeDroped jadgeDroped = parentBlock.GetComponent<JadgeDroped>();
         jadgeDroped.SetHeightCheck(heightCheck);
-        jadgeDroped.SetScoreManeger(score);
+       
         blockType = new BlockType();
         // 配列の縦と横の大きさを取得
         int height = blockType.GetBlockShape(num).GetLength(0);
@@ -81,6 +81,7 @@ public class BlockGenerator : MonoBehaviour
         GameObject Kyouka_Hantei = new GameObject("Kyouka_Hantei");
         Kyouka_Hantei.transform.SetParent(parentBlock.transform);
         Kyouka_Hantei.tag = "MikyoukaBlock";
+        DropManeger.Instance.SetBlockInstantiated(true);
         return parentBlock;
     }
 }

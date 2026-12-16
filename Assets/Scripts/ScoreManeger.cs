@@ -8,10 +8,21 @@ public class ScoreManeger : MonoBehaviour
     private float score;
 
     private float bairitu = 1.0f;
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
+    public static ScoreManeger Instance { get; private set; }
+    private void Awake()
+    {
+        if (Instance != null && Instance != this)
+        {
+            // 既にいるなら、後から来た方を消す
+            Destroy(gameObject);
+            return;
+        }
+        scoreText.GetComponent<TextMeshProUGUI>().text = "0";
+    }
+
     void Start()
     {
-        scoreText.GetComponent<TextMeshProUGUI>().text = "0";
+        
     }
 
     // Update is called once per frame
@@ -20,7 +31,7 @@ public class ScoreManeger : MonoBehaviour
     public void AddScore()
     {
         score = score + 100 * bairitu;
-       
+        Debug.Log("スコア" + score);
         
     }
 

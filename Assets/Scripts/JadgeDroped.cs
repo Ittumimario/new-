@@ -10,7 +10,7 @@ public class JadgeDroped : MonoBehaviour
     private Collider2D boxCollider2D;
     private Avirity avirity;
     [SerializeField]private HeightCheck heightCheck;
-    [SerializeField]private ScoreManeger score;
+    //[SerializeField]private ScoreManeger score;
     private GameObject MaxObject;
     private bool isJudged = false;
     
@@ -65,24 +65,23 @@ public class JadgeDroped : MonoBehaviour
     {
         this.heightCheck = heightCheck;
     }
-
-    public void SetScoreManeger(ScoreManeger score)
-    {
-        this.score = score;
-    }
+    
     
     private void OnCollisionEnter2D(Collision2D other)
     {
             Debug.Log("地面についた");
-            GameManeger.Instance.objectState.objectState = ObjectState.State.none;
-            DropManeger.Instance.SetBlockDroped(false);
-            DropManeger.Instance.SetBlockInstantiated(false);
-            if (other.gameObject.tag == "Grand")
+            
+            if (other.gameObject.tag == "Grand" && GameManeger.Instance.objectState.objectState == ObjectState.State.drop)
             {
+                
+                    GameManeger.Instance.objectState.objectState = ObjectState.State.none;
+                    DropManeger.Instance.SetBlockDroped(false);
+                    DropManeger.Instance.SetBlockInstantiated(false);
+                 
                 if (this.gameObject.tag == "Block")
                 {
                     
-                    
+                  
                     this.GetComponent<Block>().SetBlockDroped(true);
                     boxCollider2D = this.gameObject.GetComponentInChildren<BoxCollider2D>();
                     boxCollider2D.enabled = true;
@@ -102,16 +101,15 @@ public class JadgeDroped : MonoBehaviour
 
                             avirity.Kyouka((other.gameObject.transform.GetComponentInChildren<Transform>()));
                             Debug.Log("強化ブロックの下のブロック"　+ other.gameObject.name);
-
                         }
                     }
-
+                }
                     heightCheck.Blocks.Add(this.gameObject);
                     MaxObject = heightCheck.GetMaxObject();
-                    score.AddScore();
-                    score.DisplayScore();
-
-                }
+                    Debug.Log("スコア加算");
+                    ScoreManeger.Instance.AddScore();
+                    Debug.Log("スコア" + ScoreManeger.Instance.GetScore());
+                    ScoreManeger.Instance.DisplayScore();
 
 
 

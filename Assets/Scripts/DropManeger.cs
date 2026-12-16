@@ -77,7 +77,7 @@ public class DropManeger : MonoBehaviour
                     NowBlock = generator.BlockGen(i,DropPoint);;
                     GameManeger.Instance.objectState.objectState = ObjectState.State.move;
                     
-                    //Debug.Log(Blockinstantiated);
+                    Debug.Log(Blockinstantiated);
                 }
                 //Debug.Log("壁生成");
                 cooldownTimer = cooldown;
