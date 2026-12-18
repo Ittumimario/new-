@@ -27,6 +27,7 @@ public class CheckPoint : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
+        /*
         if (Blocc_Enter_CheckPoint == true)
         {
             HeightCheckPos.y += 10 ;
@@ -40,6 +41,7 @@ public class CheckPoint : MonoBehaviour
         {
             Debug.Log("チェックポイント未到達" + HeightCheck.GetMaxObject());
         }
+        */
        
     }
 
