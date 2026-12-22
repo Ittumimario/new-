@@ -13,7 +13,8 @@ public class CheckPoint : MonoBehaviour
     Vector3 MainCameraPos;
     private Vector3 DropPointPos;
     private GameObject DropPoint;
-    [SerializeField] private ScoreManeger score;
+    private GameObject LineStartPoint;
+    private GameObject LineEndPoint;
     void Start()
     {
         HeightCheck = HeightCheck.GetComponent<HeightCheck>();
@@ -27,31 +28,36 @@ public class CheckPoint : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        /*
+        
         if (Blocc_Enter_CheckPoint == true)
         {
             HeightCheckPos.y += 10 ;
             this.transform.position =HeightCheckPos;
             Blocc_Enter_CheckPoint = false;
+            LineStartPoint = Line.Instance.GetLineStartPoint();
+            LineEndPoint = Line.Instance.GetLineEndPoint();
+            LineStartPoint.transform.position += new Vector3(0,10);
+            LineEndPoint.transform.position += new Vector3(0,10);
+            Line.Instance.SetLineStartPoint(LineStartPoint);
+            Line.Instance.SetLineEndPoint(LineEndPoint);
+            //Line.Instance.DrowLine(LineStartPoint, LineEndPoint);
             MainCameraPos.y += 10 ;
             DropPointPos.y += 10;
             MainCamera.transform.position = MainCameraPos ;
             DropPoint.transform.position = DropPointPos;
-        }else if (Blocc_Enter_CheckPoint == false)
-        {
-            Debug.Log("チェックポイント未到達" + HeightCheck.GetMaxObject());
         }
-        */
+        
        
     }
 
     private void OnTriggerEnter2D(Collider2D other)
     {
-        if (other.gameObject.tag == "Grand" )
+        
+        if (GameManeger.Instance.objectState.objectState == ObjectState.State.none)
         {
             Debug.Log("チェックポイント到達" + other.name);
             Blocc_Enter_CheckPoint = true;
-          score.SetBairitu(score.GetBairitu() + 0.3f);
+          ScoreManeger.Instance.SetBairitu(ScoreManeger.Instance.GetBairitu() + 0.3f);
         }
     }
 }
