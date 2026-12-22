@@ -202,6 +202,7 @@ GameObject:
   - component: {fileID: 28239656}
   - component: {fileID: 28239655}
   - component: {fileID: 28239654}
+  - component: {fileID: 28239657}
   m_Layer: 0
   m_Name: Linw
   m_TagString: Untagged
@@ -348,6 +349,19 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &28239657
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 28239653}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e0971be5887197b4595be9ca11853e27, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CheckPoint
+  HeightCheck: {fileID: 0}
 --- !u!1 &151671697
 GameObject:
   m_ObjectHideFlags: 0
@@ -778,7 +792,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CheckPoint
   HeightCheck: {fileID: 223514031}
-  score: {fileID: 639477204}
 --- !u!4 &582327911
 Transform:
   m_ObjectHideFlags: 0
