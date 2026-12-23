@@ -12,12 +12,16 @@ public class CheckPoint : MonoBehaviour
     private GameObject MainCamera;
     Vector3 MainCameraPos;
     private Vector3 DropPointPos;
+    
     private GameObject DropPoint;
     private GameObject LineStartPoint;
+    private Vector3 LineStartPos;
     private GameObject LineEndPoint;
+    private Vector3 LineEndPos;
+    
     void Start()
     {
-        HeightCheck = HeightCheck.GetComponent<HeightCheck>();
+        //HeightCheck = HeightCheck.GetComponent<HeightCheck>();
         HeightCheckPos = this.transform.position;
         MainCameraPos = GameObject.FindGameObjectWithTag("MainCamera").transform.position;
         MainCamera = GameObject.FindGameObjectWithTag("MainCamera");
@@ -28,35 +32,43 @@ public class CheckPoint : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        
+        /*
         if (Blocc_Enter_CheckPoint == true)
         {
+           
+        }
+
+        Blocc_Enter_CheckPoint = false;
+
+        */
+    }
+
+    private void OnTriggerEnter2D(Collider2D other)
+    {
+        Debug.Log(GameManeger.Instance.objectState.objectState);
+        Debug.Log("チェックポイント到達" + other.name);
+        if (GameManeger.Instance.objectState.objectState == ObjectState.State.none)
+        { 
+           
             HeightCheckPos.y += 10 ;
             this.transform.position =HeightCheckPos;
             Blocc_Enter_CheckPoint = false;
             LineStartPoint = Line.Instance.GetLineStartPoint();
             LineEndPoint = Line.Instance.GetLineEndPoint();
-            LineStartPoint.transform.position += new Vector3(0,10);
-            LineEndPoint.transform.position += new Vector3(0,10);
+            LineStartPos = LineStartPoint.transform.position;
+            LineEndPos = LineEndPoint.transform.position;
+            LineStartPos.y += 5;
+            LineEndPos.y += 5;
+            LineStartPoint.transform.position = LineStartPos;
+            LineEndPoint.transform.position = LineEndPos;
             Line.Instance.SetLineStartPoint(LineStartPoint);
             Line.Instance.SetLineEndPoint(LineEndPoint);
-            //Line.Instance.DrowLine(LineStartPoint, LineEndPoint);
+            Line.Instance.DrowLine(LineStartPoint, LineEndPoint);
             MainCameraPos.y += 10 ;
             DropPointPos.y += 10;
             MainCamera.transform.position = MainCameraPos ;
             DropPoint.transform.position = DropPointPos;
-        }
-        
-       
-    }
-
-    private void OnTriggerEnter2D(Collider2D other)
-    {
-        
-        if (GameManeger.Instance.objectState.objectState == ObjectState.State.none)
-        {
-            Debug.Log("チェックポイント到達" + other.name);
-            Blocc_Enter_CheckPoint = true;
+            //Blocc_Enter_CheckPoint = true;
           ScoreManeger.Instance.SetBairitu(ScoreManeger.Instance.GetBairitu() + 0.3f);
         }
     }
