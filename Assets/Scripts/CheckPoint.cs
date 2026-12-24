@@ -1,4 +1,5 @@
 using TMPro;
+using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.SocialPlatforms.Impl;
 
@@ -18,6 +19,7 @@ public class CheckPoint : MonoBehaviour
     private Vector3 LineStartPos;
     private GameObject LineEndPoint;
     private Vector3 LineEndPos;
+    private bool colliderEnter = false;
     
     void Start()
     {
@@ -43,13 +45,14 @@ public class CheckPoint : MonoBehaviour
         */
     }
 
-    private void OnTriggerEnter2D(Collider2D other)
+    private void OnTriggerStay2D(Collider2D other)
     {
-        Debug.Log(GameManeger.Instance.objectState.objectState);
-        Debug.Log("チェックポイント到達" + other.name);
-        if (GameManeger.Instance.objectState.objectState == ObjectState.State.none)
+       
+        
+        if (other.gameObject.tag == "Grand")
         { 
-           
+            Debug.Log(GameManeger.Instance.objectState.objectState);
+            Debug.Log("チェックポイント到達" + other.name);
             HeightCheckPos.y += 10 ;
             this.transform.position =HeightCheckPos;
             Blocc_Enter_CheckPoint = false;
@@ -70,6 +73,7 @@ public class CheckPoint : MonoBehaviour
             DropPoint.transform.position = DropPointPos;
             //Blocc_Enter_CheckPoint = true;
           ScoreManeger.Instance.SetBairitu(ScoreManeger.Instance.GetBairitu() + 0.3f);
+          colliderEnter = true;
         }
     }
 }

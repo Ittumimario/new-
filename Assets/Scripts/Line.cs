@@ -23,6 +23,8 @@ public class Line : MonoBehaviour
         // 頂点を設定
         renderer.SetPosition(0, LineStartPoint.transform.position);
         renderer.SetPosition(1, LineEndPoint.transform.position);;
+        renderer.textureMode = LineTextureMode.Tile;
+        
         this.gameObject.AddComponent<BoxCollider2D>();
         this.gameObject.GetComponent<BoxCollider2D>().isTrigger = true;
         this.gameObject.tag = "CheckPoint";

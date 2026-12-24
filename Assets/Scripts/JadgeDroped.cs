@@ -71,17 +71,13 @@ public class JadgeDroped : MonoBehaviour
     {
             Debug.Log("地面についた");
             
-            if (other.gameObject.tag == "Grand" && GameManeger.Instance.objectState.objectState == ObjectState.State.drop)
+            if (other.gameObject.tag == "Grand")
             {
-                
+                if (this.gameObject.tag == "ParentBlock")
+                {
                     GameManeger.Instance.objectState.objectState = ObjectState.State.none;
                     DropManeger.Instance.SetBlockDroped(false);
                     DropManeger.Instance.SetBlockInstantiated(false);
-                 
-                if (this.gameObject.tag == "Block")
-                {
-                    
-                  
                     this.GetComponent<Block>().SetBlockDroped(true);
                     boxCollider2D = this.gameObject.GetComponentInChildren<BoxCollider2D>();
                     boxCollider2D.enabled = true;
@@ -104,18 +100,18 @@ public class JadgeDroped : MonoBehaviour
                         }
                     }
                 }
-                    heightCheck.Blocks.Add(this.gameObject);
-                    MaxObject = heightCheck.GetMaxObject();
-                    Debug.Log("スコア加算");
-                    ScoreManeger.Instance.AddScore();
-                    Debug.Log("スコア" + ScoreManeger.Instance.GetScore());
-                    ScoreManeger.Instance.DisplayScore();
-
+                    
+                
 
 
                 if (this.gameObject.tag != "Grand")
                 {
                     this.gameObject.tag = "Grand";
+                    
+                    Debug.Log("スコア加算");
+                    ScoreManeger.Instance.AddScore();
+                    Debug.Log("スコア" + ScoreManeger.Instance.GetScore());
+                    ScoreManeger.Instance.DisplayScore();
                 }
 
                 if (this.gameObject.name == "土台")

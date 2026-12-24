@@ -47,7 +47,7 @@ public class HeightCheck : MonoBehaviour
         }
         */
     }
-    
+    /*
     public GameObject GetMaxObject()
     {
         GameObject MaxHeightObject = Blocks[0];
@@ -61,4 +61,5 @@ public class HeightCheck : MonoBehaviour
         Debug.Log("リストの数は" + Blocks.Count　);
         return MaxHeightObject;
     }
+    */
 }
