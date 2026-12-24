@@ -60,8 +60,8 @@ public class CheckPoint : MonoBehaviour
             LineEndPoint = Line.Instance.GetLineEndPoint();
             LineStartPos = LineStartPoint.transform.position;
             LineEndPos = LineEndPoint.transform.position;
-            LineStartPos.y += 5;
-            LineEndPos.y += 5;
+            LineStartPos.y += 10;
+            LineEndPos.y += 10;
             LineStartPoint.transform.position = LineStartPos;
             LineEndPoint.transform.position = LineEndPos;
             Line.Instance.SetLineStartPoint(LineStartPoint);
